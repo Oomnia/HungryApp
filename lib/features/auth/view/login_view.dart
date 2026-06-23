@@ -12,33 +12,56 @@ class LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColor.primary,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14.0),
-          child: Column(
-            children: [
-              const Gap(140),
-              SvgPicture.asset('assets/logo/logo.svg'),
-              const Gap(20),
-              CustomText(
-                text: 'Welcome Back, Discover The Fast Food',
-                color: Colors.white70,
-                size: 13,
-                fweight: FontWeight.w500,
-              ),
-              const Gap(50),
-              CustomTxtfield(hint: 'Enter Your Email'),
-              const Gap(20),
+    TextEditingController emailController = TextEditingController();
+    TextEditingController passController = TextEditingController();
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+      child: Scaffold(
+        backgroundColor: AppColor.primary,
+        body: SingleChildScrollView(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14.0),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  children: [
+                    const Gap(140),
+                    SvgPicture.asset('assets/logo/logo.svg'),
+                    const Gap(20),
+                    CustomText(
+                      text: 'Welcome Back, Discover The Fast Food',
+                      color: Colors.white70,
+                      size: 13,
+                      fweight: FontWeight.w500,
+                    ),
+                    const Gap(50),
+                    CustomTxtfield(
+                      hint: 'Your Email',
+                      isPassword: false,
+                      controller: emailController,
+                    ),
+                    const Gap(20),
 
-              CustomTxtfield(
-                hint: 'Enter Your Password',
-                icon: CupertinoIcons.eye,
+                    CustomTxtfield(
+                      hint: 'Your Password',
+                      icon: CupertinoIcons.eye,
+                      isPassword: true,
+                      controller: passController,
+                    ),
+                    const Gap(30),
+                    CustomButton(
+                      onTap: () {
+                        if (formKey.currentState!.validate()) {
+                          print('Sucess');
+                        }
+                      },
+                    ),
+                  ],
+                ),
               ),
-              const Gap(30),
-              CustomButton(),
-            ],
+            ),
           ),
         ),
       ),
