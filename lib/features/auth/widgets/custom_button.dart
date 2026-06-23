@@ -3,8 +3,9 @@ import 'package:hungry_app/core/constants/app_color.dart';
 import 'package:hungry_app/shared/custom_text.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton({super.key, this.onTap});
+  const CustomButton({super.key, this.onTap, required this.text});
   final void Function()? onTap;
+  final String text;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -18,7 +19,7 @@ class CustomButton extends StatelessWidget {
         ),
         child: Center(
           child: CustomText(
-            text: 'Login',
+            text: text,
             color: AppColor.primary,
             size: 16,
             fweight: FontWeight.bold,
